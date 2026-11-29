@@ -219,37 +219,6 @@ require("fidget").setup({
 })
 vim.notify = require("fidget").notify
 
--- Alpha — dashboard
-vim.pack.add({ { src = "https://github.com/goolord/alpha-nvim", name = "alpha-nvim" } })
-local alpha = require("alpha")
-local dashboard = require("alpha.themes.dashboard")
-
-dashboard.section.header.val = {
-  [[███████╗██████╗  ██████╗  █████╗ ██████╗ ]],
-  [[██╔════╝██╔══██╗██╔════╝ ██╔══██╗██╔══██╗]],
-  [[█████╗  ██║  ██║██║  ███╗███████║██████╔╝]],
-  [[██╔══╝  ██║  ██║██║   ██║██╔══██║██╔══██╗]],
-  [[███████╗██████╔╝╚██████╔╝██║  ██║██║  ██║]],
-  [[╚══════╝╚═════╝  ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝]],
-  [[    ██╗   ██╗ █████╗ ██████╗ ███████╗██╗      █████╗     ]],
-  [[    ██║   ██║██╔══██╗██╔══██╗██╔════╝██║     ██╔══██╗    ]],
-  [[    ██║   ██║███████║██████╔╝█████╗  ██║     ███████║    ]],
-  [[    ╚██╗ ██╔╝██╔══██║██╔══██╗██╔══╝  ██║     ██╔══██║    ]],
-  [[     ╚████╔╝ ██║  ██║██║  ██║███████╗███████╗██║  ██║    ]],
-  [[      ╚═══╝  ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚══════╝╚═╝  ╚═╝    ]],
-}
-
-dashboard.section.buttons.val = {
-  dashboard.button("f", "  Find file",    "<cmd>FzfLua files<cr>"),
-  dashboard.button("r", "  Recent files", "<cmd>FzfLua oldfiles<cr>"),
-  dashboard.button("g", "  Live grep",    "<cmd>FzfLua live_grep<cr>"),
-  dashboard.button("n", "  New file",     "<cmd>ene<cr>"),
-  dashboard.button("c", "  Config",       "<cmd>e $MYVIMRC<cr>"),
-  dashboard.button("q", "  Quit",         "<cmd>qa<cr>"),
-}
-
-alpha.setup(dashboard.config)
-
 -- Neoscroll — smooth scrolling
 vim.pack.add({ { src = "https://github.com/karb94/neoscroll.nvim", name = "neoscroll" } })
 require("neoscroll").setup()
