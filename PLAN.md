@@ -14,6 +14,7 @@ Every commit must pass:
 | [x]  | `chore: pre-commit asserts chezmoi verify` | `.githooks/pre-commit`                    | drifted source → commit rejected               |
 | [x]  | `feat(claude): hook denying git-hook bypass` | `dot_claude/hooks/*`, `tests/*`         | `sh tests/block-hook-bypass.test.sh` passes; live bypass denied |
 | [x]  | `fix(claude): allow reading hooks path`    | `dot_claude/hooks/*`, `tests/*`           | tests pass; bootstrap sim no longer denied     |
+| [x]  | `feat(claude): auto re-add on edit`        | `dot_claude/hooks/*`, `tests/*`           | tests pass; live Edit synced to source         |
 | [x]  | `chore: remove pre-chezmoi snapshot`      | `.zshrc`, `.gitconfig`, `.config/**`      | repo has no plain dotfiles left                |
 | [x]  | `chore: auto-enable hooks on apply`       | `.chezmoiscripts/run_once_*.sh.tmpl`      | `core.hooksPath` unset → apply → `.githooks`   |
 | [x]  | `feat(git): manage .gitconfig`            | `dot_gitconfig.tmpl`, `.chezmoi.toml.tmpl`| email not in repo: `git grep <email>` is empty |
