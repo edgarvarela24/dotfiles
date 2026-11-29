@@ -1,0 +1,23 @@
+# Dotfiles migration to chezmoi
+
+One row = one commit. Check the box in the same commit that does the work.
+
+Every commit must pass:
+
+- `chezmoi diff` prints nothing (source matches live files)
+- `git show --stat HEAD` touches only the files listed for that row
+
+| Done | Commit                                    | Files                                     | Extra verify                                   |
+|------|-------------------------------------------|-------------------------------------------|------------------------------------------------|
+| [x]  | `docs: add migration plan`                | `PLAN.md`, `.chezmoiignore`               | `chezmoi managed` prints nothing               |
+| [ ]  | `chore: add gitleaks pre-commit hook`     | hook + install script                     | committing a fake token is rejected            |
+| [ ]  | `chore: remove pre-chezmoi snapshot`      | `.zshrc`, `.gitconfig`, `.config/**`      | repo has no plain dotfiles left                |
+| [ ]  | `feat(git): manage .gitconfig`            | `dot_gitconfig`                           |                                                |
+| [ ]  | `feat(zsh): manage .zshrc`                | `dot_zshrc`                               |                                                |
+| [ ]  | `fix(zsh): drop dead kitty alias`         | `dot_zshrc`                               |                                                |
+| [ ]  | `feat(starship): manage starship.toml`    | `dot_config/starship.toml`                |                                                |
+| [ ]  | `feat(ghostty): manage ghostty config`    | `dot_config/ghostty/**`                   |                                                |
+| [ ]  | `feat(nvim): manage nvim config`          | `dot_config/nvim/**`                      | nvim starts clean: `nvim --headless +qa`       |
+| [ ]  | `docs: README with bootstrap steps`       | `README.md`                               |                                                |
+
+Later (separate plan): `~/.claude` files, after cleanup.
