@@ -21,9 +21,6 @@ chezmoi init --source ~/Dev/dotfiles --apply \
 
 `apply` also runs a one-time script that enables this repo's git hooks.
 
-**Not yet automated:** registering the Claude Code hook in
-`~/.claude/settings.json` (it lands when `~/.claude` is versioned).
-
 ## Daily use
 
 | Task                          | Command                         |
@@ -37,5 +34,8 @@ chezmoi init --source ~/Dev/dotfiles --apply \
 
 - **pre-commit** (`.githooks/pre-commit`): gitleaks secret scan, and
   `chezmoi verify` so source and live files can't drift at commit time.
-- **Claude Code hook** (`dot_claude/hooks/`): denies git commands that skip hooks.
-  Tests: `sh tests/block-hook-bypass.test.sh`
+- **Claude Code** (`dot_claude/`): minimal CLAUDE.md; settings.json with a deny list for
+  secrets and auto memory off; hooks that deny git-hook bypass and re-add
+  chezmoi-managed files Claude edits. Claude Code also writes settings.json
+  (`/model`, `/plugin`); when pre-commit flags that drift, run `chezmoi re-add`.
+  Tests: `for t in tests/*.test.sh; do sh "$t" || break; done`
