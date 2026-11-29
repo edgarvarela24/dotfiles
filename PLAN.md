@@ -19,7 +19,7 @@ Every commit must pass:
 | [x]  | `feat(zsh): manage .zshrc`                | `dot_zshrc`                               |                                                |
 | [x]  | `fix(zsh): drop dead kitty alias`         | `dot_zshrc`                               |                                                |
 | [x]  | `fix(zsh): drop stale MAX_THINKING_TOKENS` | `dot_zshrc`                               | new shell: `$MAX_THINKING_TOKENS` is empty     |
-| [ ]  | `feat(starship): manage starship.toml`    | `dot_config/starship.toml`                |                                                |
+| [x]  | `feat(starship): manage starship.toml`    | `dot_config/starship.toml`                |                                                |
 | [ ]  | `feat(ghostty): manage ghostty config`    | `dot_config/ghostty/**`                   |                                                |
 | [ ]  | `feat(nvim): manage nvim config`          | `dot_config/nvim/**`                      | nvim starts clean: `nvim --headless +qa`       |
 | [ ]  | `docs: README with bootstrap steps`       | `README.md`                               |                                                |
