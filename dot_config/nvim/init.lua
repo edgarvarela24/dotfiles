@@ -200,14 +200,6 @@ vim.keymap.set("n", "]t", function() todo.jump_next() end, { desc = "Next TODO" 
 vim.keymap.set("n", "[t", function() todo.jump_prev() end, { desc = "Previous TODO" })
 vim.keymap.set("n", "<leader>ft", "<cmd>TodoFzfLua<cr>", { desc = "Find TODOs" })
 
--- Trouble — pretty diagnostics panel
-vim.pack.add({ { src = "https://github.com/folke/trouble.nvim", name = "trouble" } })
-require("trouble").setup()
-
-vim.keymap.set("n", "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>", { desc = "Diagnostics (Trouble)" })
-vim.keymap.set("n", "<leader>xX", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", { desc = "Buffer Diagnostics (Trouble)" })
-vim.keymap.set("n", "<leader>xs", "<cmd>Trouble symbols toggle focus=false<cr>", { desc = "Symbols (Trouble)" })
-
 -- Fidget — LSP progress + notifications
 vim.pack.add({ { src = "https://github.com/j-hui/fidget.nvim", name = "fidget" } })
 require("fidget").setup({
