@@ -81,7 +81,7 @@ require("rose-pine").setup()
 vim.cmd("colorscheme rose-pine")
 
 -- Treesitter
-vim.pack.add({ { src = "https://github.com/nvim-lua/plenary.nvim", name = "plenary" } })  -- Required for treesitter
+vim.pack.add({ { src = "https://github.com/nvim-lua/plenary.nvim", name = "plenary" } })  -- Required by neogit
 vim.pack.add({ { src = "https://github.com/nvim-treesitter/nvim-treesitter", name = "nvim-treesitter" } })
 vim.api.nvim_create_autocmd("FileType", {
   callback = function()

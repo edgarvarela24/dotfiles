@@ -56,7 +56,7 @@ Removing a plugin means `vim.pack.del()` too; vim.pack never prunes on its own.
 | [x]  | `chore(nvim): drop orphaned plugins`            | `init.lua`, lockfile   | lockfile has no autopairs, oil.nvim, nvim-notify, smear-cursor |
 | [x]  | `chore(nvim): drop alpha dashboard`             | `init.lua`, lockfile   | `nvim` with no args opens an empty buffer                     |
 | [x]  | `chore(nvim): drop trouble`                     | `init.lua`, lockfile   | no `Trouble` in init.lua or lockfile                          |
-| [ ]  | `fix(nvim): plenary is neogit's dep`            | `init.lua`             |                                                               |
+| [x]  | `fix(nvim): plenary is neogit's dep`            | `init.lua`             |                                                               |
 | [ ]  | `fix(nvim): stop shadowing 0.11 LSP keymaps`    | `init.lua`             | `gr`, `K`, `[d`, `]d` gone; `grr` resolves to built-in        |
 | [ ]  | `feat(nvim): LSP configs from nvim-lspconfig`   | `init.lua`, lockfile   | client attaches for a .zig, .go, .rs, .ts, .lua file           |
 | [ ]  | `fix(nvim): format-on-save registers once`      | `init.lua`             | after `:lsp restart`, one BufWritePre in `:au`                |
