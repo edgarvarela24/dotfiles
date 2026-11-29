@@ -1,0 +1,3 @@
+#!/bin/sh
+# Point the dotfiles repo at its versioned hooks (gitleaks pre-commit).
+git -C {{ .chezmoi.sourceDir | quote }} config core.hooksPath .githooks

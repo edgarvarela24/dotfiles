@@ -12,6 +12,7 @@ Every commit must pass:
 | [x]  | `docs: add migration plan`                | `PLAN.md`, `.chezmoiignore`               | `chezmoi managed` prints nothing               |
 | [x]  | `chore: add gitleaks pre-commit hook`     | `.githooks/pre-commit`                    | committing a fake token is rejected            |
 | [x]  | `chore: remove pre-chezmoi snapshot`      | `.zshrc`, `.gitconfig`, `.config/**`      | repo has no plain dotfiles left                |
+| [x]  | `chore: auto-enable hooks on apply`       | `.chezmoiscripts/run_once_*.sh.tmpl`      | `core.hooksPath` unset → apply → `.githooks`   |
 | [ ]  | `feat(git): manage .gitconfig`            | `dot_gitconfig`                           |                                                |
 | [ ]  | `feat(zsh): manage .zshrc`                | `dot_zshrc`                               |                                                |
 | [ ]  | `fix(zsh): drop dead kitty alias`         | `dot_zshrc`                               |                                                |
