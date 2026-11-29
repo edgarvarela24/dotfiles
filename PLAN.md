@@ -14,7 +14,7 @@ Every commit must pass:
 | [x]  | `chore: remove pre-chezmoi snapshot`      | `.zshrc`, `.gitconfig`, `.config/**`      | repo has no plain dotfiles left                |
 | [x]  | `chore: auto-enable hooks on apply`       | `.chezmoiscripts/run_once_*.sh.tmpl`      | `core.hooksPath` unset → apply → `.githooks`   |
 | [x]  | `feat(git): manage .gitconfig`            | `dot_gitconfig.tmpl`, `.chezmoi.toml.tmpl`| email not in repo: `git grep <email>` is empty |
-| [ ]  | `feat(zsh): manage .zshrc`                | `dot_zshrc`                               |                                                |
+| [x]  | `feat(zsh): manage .zshrc`                | `dot_zshrc`                               |                                                |
 | [ ]  | `fix(zsh): drop dead kitty alias`         | `dot_zshrc`                               |                                                |
 | [ ]  | `feat(starship): manage starship.toml`    | `dot_config/starship.toml`                |                                                |
 | [ ]  | `feat(ghostty): manage ghostty config`    | `dot_config/ghostty/**`                   |                                                |
