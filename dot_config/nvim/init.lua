@@ -340,6 +340,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
       and client
       and client:supports_method("textDocument/formatting") then
       vim.api.nvim_create_autocmd("BufWritePre", {
+        group = vim.api.nvim_create_augroup("lsp_format_" .. buf, { clear = true }),
         buffer = buf,
         callback = function()
           vim.lsp.buf.format({ bufnr = buf, id = client.id })
