@@ -83,6 +83,13 @@ vim.cmd("colorscheme rose-pine")
 -- Treesitter
 vim.pack.add({ { src = "https://github.com/nvim-lua/plenary.nvim", name = "plenary" } })  -- Required by neogit
 vim.pack.add({ { src = "https://github.com/nvim-treesitter/nvim-treesitter", name = "nvim-treesitter" } })
+-- Neovim bundles c, lua, markdown, markdown_inline, query, vim, vimdoc.
+-- Skips anything already on disk, so this is a no-op on normal startups.
+require("nvim-treesitter").install({
+  "zig", "go", "gomod", "gosum", "gowork", "rust",
+  "typescript", "tsx", "javascript", "html", "css", "scss", "json", "angular",
+  "bash", "toml", "yaml", "diff", "gitcommit", "git_rebase", "regex", "luadoc",
+})
 vim.api.nvim_create_autocmd("FileType", {
   callback = function()
     pcall(vim.treesitter.start)
