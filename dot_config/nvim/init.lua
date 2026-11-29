@@ -250,16 +250,6 @@ dashboard.section.buttons.val = {
 
 alpha.setup(dashboard.config)
 
--- Smear cursor animation
--- vim.pack.add({ { src = "https://github.com/sphamba/smear-cursor.nvim", name = "smear-cursor" } })
--- require("smear_cursor").setup({
---   smear_between_buffers = true,
---   smear_between_neighbor_lines = true,
---   legacy_computing_symbols_support = true,
---   stiffness = 0.59,
---   trailing_stiffness = 0.28,
--- })
-
 -- Neoscroll — smooth scrolling
 vim.pack.add({ { src = "https://github.com/karb94/neoscroll.nvim", name = "neoscroll" } })
 require("neoscroll").setup()

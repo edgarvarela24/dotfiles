@@ -53,7 +53,7 @@ Removing a plugin means `vim.pack.del()` too; vim.pack never prunes on its own.
 | Done | Commit                                          | Files                  | Extra verify                                                  |
 |------|-------------------------------------------------|------------------------|---------------------------------------------------------------|
 | [x]  | `docs: phase 3 rows`                            | `PLAN.md`              |                                                               |
-| [ ]  | `chore(nvim): drop orphaned plugins`            | `init.lua`, lockfile   | lockfile has no autopairs, oil.nvim, nvim-notify, smear-cursor |
+| [x]  | `chore(nvim): drop orphaned plugins`            | `init.lua`, lockfile   | lockfile has no autopairs, oil.nvim, nvim-notify, smear-cursor |
 | [ ]  | `chore(nvim): drop alpha dashboard`             | `init.lua`, lockfile   | `nvim` with no args opens an empty buffer                     |
 | [ ]  | `chore(nvim): drop trouble`                     | `init.lua`, lockfile   | no `Trouble` in init.lua or lockfile                          |
 | [ ]  | `fix(nvim): plenary is neogit's dep`            | `init.lua`             |                                                               |
