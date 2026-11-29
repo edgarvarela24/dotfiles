@@ -32,7 +32,7 @@ Every commit must pass:
 | Done | Commit                                         | Files                        | Extra verify                                             |
 |------|------------------------------------------------|------------------------------|----------------------------------------------------------|
 | [x]  | `docs: phase 2 plan`                           | `PLAN.md`                    |                                                          |
-| [ ]  | `feat(claude): manage minimal CLAUDE.md`       | `dot_claude/CLAUDE.md`       | no personal details: grep for bio markers is empty       |
+| [x]  | `feat(claude): manage minimal CLAUDE.md`       | `dot_claude/CLAUDE.md`       | no personal details: grep for bio markers is empty       |
 | [ ]  | `chore(claude): disable auto memory`           | `PLAN.md`                    | `autoMemoryEnabled` false; memory dir gone               |
 | [ ]  | `chore(claude): deny list replaces allowlist`  | settings                     | reading `.credentials.json` is denied                    |
 | [ ]  | `feat(claude): manage settings.json`           | `dot_claude/settings.json`   | hooks registered from repo; harness-write drift handled  |
