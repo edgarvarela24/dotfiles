@@ -261,14 +261,14 @@ require("blink.cmp").setup({
   },
 })
 
--- LSP server configs
-local capabilities = require("blink.cmp").get_lsp_capabilities()
+-- LSP: server defaults come from nvim-lspconfig's lsp/*.lua; only overrides live here
+vim.pack.add({ { src = "https://github.com/neovim/nvim-lspconfig", name = "nvim-lspconfig" } })
 
-vim.lsp.config["ts_ls"] = {
-  cmd = { "typescript-language-server", "--stdio" },
-  filetypes = { "typescript", "typescriptreact", "javascript", "javascriptreact" },
-  root_markers = { "tsconfig.json", "package.json", ".git" },
-  capabilities = capabilities,
+vim.lsp.config("*", {
+  capabilities = require("blink.cmp").get_lsp_capabilities(),
+})
+
+vim.lsp.config("ts_ls", {
   init_options = {
     preferences = {
       includePackageJsonAutoImports = "on",
@@ -297,102 +297,26 @@ vim.lsp.config["ts_ls"] = {
       },
     },
   },
-}
+})
 
-vim.lsp.config["gopls"] = {
-  cmd = { "gopls" },
-  filetypes = { "go", "gomod", "gowork" },
-  root_markers = { "go.mod", ".git" },
-  capabilities = capabilities,
-}
-
-vim.lsp.config["rust_analyzer"] = {
-  cmd = { "rust-analyzer" },
-  filetypes = { "rust" },
-  root_markers = { "Cargo.toml", ".git" },
-  capabilities = capabilities,
-}
-
-vim.lsp.config["lua_ls"] = {
-  cmd = { "lua-language-server" },
-  filetypes = { "lua" },
-  root_markers = { ".luarc.json", "init.lua", ".git" },
-  capabilities = capabilities,
+vim.lsp.config("lua_ls", {
   settings = {
     Lua = {
-      runtime = {
-        version = "LuaJIT",
-      },
-      workspace = {
-        library = { vim.env.VIMRUNTIME }
-      },
-      diagnostics = {
-        globals = { "vim" },
-      },
+      runtime = { version = "LuaJIT" },
+      workspace = { library = { vim.env.VIMRUNTIME } },
+      diagnostics = { globals = { "vim" } },
     },
   },
-}
+})
 
-vim.lsp.config["html"] = {
-  cmd = { "vscode-html-language-server", "--stdio" },
-  filetypes = { "html" },
-  root_markers = { ".git" },
-  capabilities = capabilities,
-}
-
-vim.lsp.config["cssls"] = {
-  cmd = { "vscode-css-language-server", "--stdio" },
-  filetypes = { "css", "scss", "less" },
-  root_markers = { ".git" },
-  capabilities = capabilities,
-}
-
-vim.lsp.config["jsonls"] = {
-  cmd = { "vscode-json-language-server", "--stdio" },
-  filetypes = { "json", "jsonc" },
-  root_markers = { ".git" },
-  capabilities = capabilities,
-}
-
-vim.lsp.config["markdown_oxide"] = {
-  cmd = { "markdown-oxide" },
-  filetypes = { "markdown" },
-  root_markers = { ".obsidian", ".moxide.toml", ".git" },
-  capabilities = capabilities,
-}
-
-vim.lsp.config["zls"] = {
-  cmd = { "zls" },
-  filetypes = { "zig", "zon" },
-  root_markers = { "build.zig", "build.zig.zon", ".git" },
-  capabilities = capabilities,
+vim.lsp.config("zls", {
   settings = {
-    zls = {
-      enable_build_on_save = true,
-    },
+    zls = { enable_build_on_save = true },
   },
-}
+})
 
--- Angular Language Service
--- Expects @angular/language-server installed locally per project:
+-- angularls resolves ngserver from each project's node_modules:
 --   npm install --save-dev @angular/language-server
--- The cmd is a function so paths resolve dynamically from each project's root.
-vim.lsp.config["angularls"] = {
-  cmd = function(dispatchers, config)
-    local root = config.root_dir or vim.fn.getcwd()
-    return vim.lsp.rpc.start({
-      root .. "/node_modules/.bin/ngserver",
-      "--stdio",
-      "--tsProbeLocations", root .. "/node_modules",
-      "--ngProbeLocations", root .. "/node_modules",
-    }, dispatchers)
-  end,
-  filetypes = { "typescript", "html" },
-  root_markers = { "angular.json", "nx.json" },
-  capabilities = capabilities,
-}
-
--- Enable all LSP's
 vim.lsp.enable({ "ts_ls", "gopls", "rust_analyzer", "lua_ls", "html", "cssls", "jsonls", "markdown_oxide", "angularls", "zls" })
 
 -- When LSP attaches, set up keymaps and completion
