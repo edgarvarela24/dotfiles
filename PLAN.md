@@ -13,7 +13,7 @@ Every commit must pass:
 | [x]  | `chore: add gitleaks pre-commit hook`     | `.githooks/pre-commit`                    | committing a fake token is rejected            |
 | [x]  | `chore: remove pre-chezmoi snapshot`      | `.zshrc`, `.gitconfig`, `.config/**`      | repo has no plain dotfiles left                |
 | [x]  | `chore: auto-enable hooks on apply`       | `.chezmoiscripts/run_once_*.sh.tmpl`      | `core.hooksPath` unset → apply → `.githooks`   |
-| [ ]  | `feat(git): manage .gitconfig`            | `dot_gitconfig`                           |                                                |
+| [x]  | `feat(git): manage .gitconfig`            | `dot_gitconfig.tmpl`, `.chezmoi.toml.tmpl`| email not in repo: `git grep <email>` is empty |
 | [ ]  | `feat(zsh): manage .zshrc`                | `dot_zshrc`                               |                                                |
 | [ ]  | `fix(zsh): drop dead kitty alias`         | `dot_zshrc`                               |                                                |
 | [ ]  | `feat(starship): manage starship.toml`    | `dot_config/starship.toml`                |                                                |
