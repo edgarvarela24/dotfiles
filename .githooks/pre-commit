@@ -1,7 +1,15 @@
 #!/bin/sh
-# Block commits that contain secrets.
-if ! command -v gitleaks >/dev/null 2>&1; then
-  echo "pre-commit: gitleaks not installed; refusing to commit (sudo dnf install gitleaks)" >&2
+# Block commits that contain secrets or leave source and live files out of sync.
+for cmd in gitleaks chezmoi; do
+  if ! command -v "$cmd" >/dev/null 2>&1; then
+    echo "pre-commit: $cmd not installed; refusing to commit (sudo dnf install $cmd)" >&2
+    exit 1
+  fi
+done
+
+gitleaks git --pre-commit --staged --redact --verbose || exit 1
+
+if ! chezmoi verify; then
+  echo "pre-commit: live files differ from source; inspect with 'chezmoi diff'" >&2
   exit 1
 fi
-exec gitleaks git --pre-commit --staged --redact --verbose
