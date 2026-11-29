@@ -405,13 +405,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
       vim.keymap.set("n", lhs, rhs, { buffer = buf, desc = desc })
     end
     map("gd", vim.lsp.buf.definition, "Goto definition")
-    map("gr", vim.lsp.buf.references, "Goto references")
-    map("K", vim.lsp.buf.hover, "Hover docs")
     map("<leader>rn", vim.lsp.buf.rename, "Rename symbol")
     map("<leader>ca", vim.lsp.buf.code_action, "Code action")
     map("<leader>cf", vim.lsp.buf.format, "Format Buffer")
-    map("[d", function() vim.diagnostic.jump({ count = -1 }) end, "Previous diagnostic")
-    map("]d", function() vim.diagnostic.jump({ count = 1 }) end, "Next diagnostic")
     
     -- Format on save (opt-in per filetype)
     local fmt_ft = { zig = true, zon = true }
