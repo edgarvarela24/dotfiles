@@ -13,7 +13,13 @@ reason="Bypassing git hooks is not allowed. Fix what the hook rejected instead."
 
 printf '%s' "$cmd" | grep -q 'git' || exit 0
 
-if printf '%s' "$cmd" | grep -Eq -- '--no-verify|core\.hooksPath'; then
+if printf '%s' "$cmd" | grep -Eq -- '--no-verify'; then
+  deny "$reason"
+fi
+
+# Changing core.hooksPath disables hooks: `-c core.hooksPath=...`, setting a value, or --unset.
+# Reading it (`git config core.hooksPath`, `--get`) is fine.
+if printf '%s' "$cmd" | grep -Eq -- 'core\.hooksPath=|--unset[^;&|]*core\.hooksPath|core\.hooksPath[[:space:]]+[^[:space:];&|)]'; then
   deny "$reason"
 fi
 
