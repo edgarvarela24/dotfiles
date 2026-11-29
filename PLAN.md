@@ -10,7 +10,7 @@ Every commit must pass:
 | Done | Commit                                    | Files                                     | Extra verify                                   |
 |------|-------------------------------------------|-------------------------------------------|------------------------------------------------|
 | [x]  | `docs: add migration plan`                | `PLAN.md`, `.chezmoiignore`               | `chezmoi managed` prints nothing               |
-| [ ]  | `chore: add gitleaks pre-commit hook`     | hook + install script                     | committing a fake token is rejected            |
+| [x]  | `chore: add gitleaks pre-commit hook`     | `.githooks/pre-commit`                    | committing a fake token is rejected            |
 | [ ]  | `chore: remove pre-chezmoi snapshot`      | `.zshrc`, `.gitconfig`, `.config/**`      | repo has no plain dotfiles left                |
 | [ ]  | `feat(git): manage .gitconfig`            | `dot_gitconfig`                           |                                                |
 | [ ]  | `feat(zsh): manage .zshrc`                | `dot_zshrc`                               |                                                |
