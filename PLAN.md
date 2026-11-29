@@ -23,6 +23,6 @@ Every commit must pass:
 | [x]  | `feat(starship): manage starship.toml`    | `dot_config/starship.toml`                |                                                |
 | [x]  | `feat(ghostty): manage ghostty config`    | `dot_config/ghostty/**`                   |                                                |
 | [x]  | `feat(nvim): manage nvim config`          | `dot_config/nvim/**`                      | nvim starts clean: `nvim --headless +qa`       |
-| [ ]  | `docs: README with bootstrap steps`       | `README.md`                               |                                                |
+| [x]  | `docs: README with bootstrap steps`       | `README.md`                               |                                                |
 
 Later (separate plan): `~/.claude` files, after cleanup.
