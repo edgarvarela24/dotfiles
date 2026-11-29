@@ -11,6 +11,3 @@ alias notes='cd ~/Notes/'
 alias dev='cd ~/Dev/'
 
 source /usr/share/fzf/shell/key-bindings.zsh
-
-# Force max thinking budget for Claude Code (Opus 4.6 supports 64K output)
-export MAX_THINKING_TOKENS=63999
