@@ -1,0 +1,28 @@
+# Font
+font-family = JetbrainsMono Nerd Font
+font-size = 13
+
+# Theme
+theme = Rose Pine
+
+# Window
+window-width = 140
+window-height = 40
+window-save-state = always
+
+# Don't ask "are you sure?" when closing a tab/window
+confirm-close-surface = false
+
+# Cursor
+cursor-style = block
+cursor-style-blink = false
+
+# Transparency
+background-opacity = 0.92
+background-blur = true
+
+# Split navigation
+keybind = "ctrl+h=goto_split:left"
+keybind = "ctrl+j=goto_split:bottom"
+keybind = "ctrl+k=goto_split:top"
+keybind = "ctrl+l=goto_split:right"
