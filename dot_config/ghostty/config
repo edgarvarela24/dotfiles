@@ -20,3 +20,5 @@ cursor-style-blink = false
 # Transparency
 background-opacity = 0.92
 background-blur = true
+
+window-decoration = none

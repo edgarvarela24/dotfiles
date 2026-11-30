@@ -74,6 +74,7 @@ research before comparing. Ghostty's ctrl+h/j/k/l is already freed for it.
 | Done | Commit                                    | Files | Extra verify |
 |------|-------------------------------------------|-------|--------------|
 | [ ]  | to be planned: research herdr, lay out options, pick one | | |
+| [x]  | `chore: sync herdr hook, model, ghostty decoration` | `dot_claude/settings.json`, `dot_config/ghostty/config` | `chezmoi verify` passes |
 
 ## After this repo
 
