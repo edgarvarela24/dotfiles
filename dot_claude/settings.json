@@ -10,7 +10,7 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "fable",
+  "model": "opus",
   "worktree": {
     "baseRef": "head"
   },
