@@ -11,6 +11,9 @@
     "defaultMode": "auto"
   },
   "model": "fable",
+  "worktree": {
+    "baseRef": "head"
+  },
   "hooks": {
     "PreToolUse": [
       {
