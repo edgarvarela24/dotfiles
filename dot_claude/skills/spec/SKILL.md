@@ -1,7 +1,7 @@
 ---
 name: spec
-description: Scaffold a small task spec (`/spec <task name>`) or grill an existing one until it is ready to hand to an agent (`/spec grill <file>`), or scaffold one in a new herdr workspace with Neovim beside it (`/spec spawn <task name>`). Use when the user wants to write, review, challenge, or strengthen a spec or design doc for a single task.
-argument-hint: "<task name> | grill <file> | spawn <task name>"
+description: Scaffold a small task spec (`/spec <task name>`) or grill an existing one until it is ready to hand to an agent (`/spec grill <file>`), or scaffold one in a new herdr workspace with Neovim beside it (`/spec spawn <task name>`), or build a ready spec in a new herdr workspace and worktree (`/spec build <file>`), which runs `/spec implement <file>` there. Use when the user wants to write, review, challenge, strengthen, or build a spec or design doc for a single task.
+argument-hint: "<task name> | grill <file> | spawn <task name> | build <file> | implement <file>"
 ---
 
 # Spec
@@ -16,7 +16,7 @@ Vocabulary:
 
 A spec is ready when someone with no memory of this conversation could build the task from the file alone and know when they are finished.
 
-If the first argument is `grill`, follow **Grill**. If it is `spawn`, follow **Spawn**. Otherwise follow **Scaffold**. With no arguments, ask for the task name.
+If the first argument is `grill`, `spawn`, `build`, or `implement`, follow the section of that name. Otherwise follow **Scaffold**. With no arguments, ask for the task name.
 
 ## Scaffold
 
@@ -87,7 +87,9 @@ Read the spec, then read every file it names. Run the check commands it lists to
 
 Set `Status: ready` only when Open questions is empty and every check above passes. Otherwise leave it as `draft` and list what remains.
 
-Do not implement the task. Building happens in a fresh session that starts from the spec file.
+A ready spec is committed. Commit only the spec file, as `docs: <slug> spec ready`. Worktrees see only committed files, and the task's last commit moves the spec to `archive/`, so an uncommitted spec cannot be built.
+
+Do not implement the task. Building happens in a fresh session that starts from the spec file: offer `/spec build <file>`.
 
 ## Spawn
 
@@ -100,6 +102,32 @@ The script creates a workspace labelled `spec: <task name>`, starts Claude there
 Report what the script printed. Do not scaffold the spec yourself, and do not read or edit the spawned spec unless asked.
 
 When a grill ends in a split, offer to spawn the split-off tasks.
+
+## Build
+
+Start building a ready spec in its own herdr workspace and git worktree, beside the current session.
+
+Run [build.sh](build.sh) with the spec file as its argument, from the main checkout. It refuses unless the main checkout is on `main` and the spec is committed, unmodified, and `Status: ready`; report the refusal as printed and stop. Otherwise it creates a workspace labelled `build: <slug>`, starts Claude there with `--worktree <slug>` and the prompt `/spec implement <file>`, and opens the spec in Neovim beside it. It prints the spec path, agent, branch, and pane ids.
+
+Report what the script printed. Do not build the task yourself.
+
+## Implement
+
+Build the spec at `<file>`. It is the whole brief.
+
+1. Read the spec and every file it names. If the session is in a worktree whose branch is behind local `main`, fast-forward first (`git merge --ff-only main`) and say so.
+2. Do the slices in order. Each one: change, then run its check and the project's full check, then commit, then pause for review. A check that cannot fail is not a check.
+3. The last commit sets `Status: done` and moves the spec to `archive/` (see **After the task**), after every Done when item passes.
+4. Finish with the hand-off, filled in with the real branch name:
+
+   ```sh
+   # in the main checkout
+   git merge --ff-only <branch>
+   git push
+   # then exit the build session and let Claude Code remove the worktree
+   ```
+
+   You cannot run these yourself from inside a worktree session.
 
 ## After the task
 
