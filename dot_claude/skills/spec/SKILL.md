@@ -1,7 +1,7 @@
 ---
 name: spec
-description: Scaffold a small task spec (`/spec <task name>`) or grill an existing one until it is ready to hand to an agent (`/spec grill <file>`). Use when the user wants to write, review, challenge, or strengthen a spec or design doc for a single task.
-argument-hint: "<task name> | grill <file>"
+description: Scaffold a small task spec (`/spec <task name>`) or grill an existing one until it is ready to hand to an agent (`/spec grill <file>`), or scaffold one in a new herdr workspace with Neovim beside it (`/spec spawn <task name>`). Use when the user wants to write, review, challenge, or strengthen a spec or design doc for a single task.
+argument-hint: "<task name> | grill <file> | spawn <task name>"
 ---
 
 # Spec
@@ -16,7 +16,7 @@ Vocabulary:
 
 A spec is ready when someone with no memory of this conversation could build the task from the file alone and know when they are finished.
 
-If the first argument is `grill`, follow **Grill**. Otherwise follow **Scaffold**. With no arguments, ask for the task name.
+If the first argument is `grill`, follow **Grill**. If it is `spawn`, follow **Spawn**. Otherwise follow **Scaffold**. With no arguments, ask for the task name.
 
 ## Scaffold
 
@@ -88,6 +88,18 @@ Read the spec, then read every file it names. Run the check commands it lists to
 Set `Status: ready` only when Open questions is empty and every check above passes. Otherwise leave it as `draft` and list what remains.
 
 Do not implement the task. Building happens in a fresh session that starts from the spec file.
+
+## Spawn
+
+Scaffold a task in its own herdr workspace, so it can be worked on beside the current session.
+
+Run [spawn.sh](spawn.sh) with the task name as its arguments, in the background. It handles one task: for several, run it once per task, in parallel.
+
+The script creates a workspace labelled `spec: <task name>`, starts Claude there with `/spec <task name>`, waits for the scaffold to finish, then opens the spec in Neovim in a pane to the right. It prints the spec path and pane ids, or fails with the pane to look at.
+
+Report what the script printed. Do not scaffold the spec yourself, and do not read or edit the spawned spec unless asked.
+
+When a grill ends in a split, offer to spawn the split-off tasks.
 
 ## After the task
 
