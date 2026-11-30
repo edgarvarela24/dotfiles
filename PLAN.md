@@ -76,6 +76,12 @@ research before comparing. Ghostty's ctrl+h/j/k/l is already freed for it.
 | [ ]  | to be planned: research herdr, lay out options, pick one | | |
 | [x]  | `chore: sync herdr hook, model, ghostty decoration` | `dot_claude/settings.json`, `dot_config/ghostty/config` | `chezmoi verify` passes |
 
+## Phase 5: agent workflow skills
+
+| Done | Commit                                  | Files                        | Extra verify                              |
+|------|-----------------------------------------|------------------------------|-------------------------------------------|
+| [x]  | `feat(claude): spec skill`              | `dot_claude/skills/spec/**`  | `/spec` listed in a new Claude session    |
+
 ## After this repo
 
 Step 5 of the refresh lives outside dotfiles: build the agent workflow
