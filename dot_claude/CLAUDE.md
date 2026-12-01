@@ -7,7 +7,7 @@
 - When there's more than one reasonable option, stop and ask: lay out all of them, including unconventional ones, with pros/cons. Don't rank unless asked.
 
 ## Working on code
-- One atomic commit at a time: change → verify with a command that fails loudly → commit → pause for review. Don't push unless asked.
+- One atomic commit at a time: change → verify with a command that fails loudly → commit. Keep going until the task is done; review comes at the end. Stop earlier only when something needs my decision. Don't push unless asked.
 - Rules that must always hold go in hooks, linters, or tests, not here.
 - Code review order: correctness, performance, readability.
 
