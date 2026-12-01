@@ -116,7 +116,7 @@ Report what the script printed. Do not build the task yourself.
 Build the spec at `<file>`. It is the whole brief.
 
 1. Read the spec and every file it names. If the session is in a worktree whose branch is behind local `main`, fast-forward first (`git merge --ff-only main`) and say so.
-2. Do the slices in order. Each one: change, then run its check and the project's full check, then commit, then pause for review. A check that cannot fail is not a check.
+2. Do the slices in order without pausing between them. Each one: change, then run its check and the project's full check, then commit. Stop early only when something needs the user's decision. Review comes once, at the end. A check that cannot fail is not a check.
 3. The last commit sets `Status: done` and moves the spec to `archive/` (see **After the task**), after every Done when item passes.
 4. Finish with the hand-off, filled in with the real branch name:
 
