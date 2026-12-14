@@ -10,9 +10,9 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "opus",
-  "worktree": {
-    "baseRef": "head"
+  "model": "fable",
+  "attribution": {
+    "commit": ""
   },
   "hooks": {
     "PreToolUse": [
@@ -50,6 +50,9 @@
       }
     ]
   },
+  "worktree": {
+    "baseRef": "head"
+  },
   "enabledPlugins": {
     "lua-lsp@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
@@ -59,6 +62,9 @@
   "effortLevel": "medium",
   "modelSettings": {
     "claude-sonnet-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-fable-5-2": {
       "effortLevel": "high"
     }
   },
